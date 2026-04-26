@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - ɴᴇᴏɴ ᴠɪᴏʟᴇᴛ ʀᴏʟᴇᴘʟᴀʏ</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 0, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 2rem;
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 5px 20px rgba(140, 0, 255, 0.1);
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand i {
+            color: #640092;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #640092, #640092);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #640092;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .team-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 100px auto 50px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(153, 0, 255, 0.2);
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(162, 0, 255, 0.2),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: 0.5s;
+        }
+
+        .team-card:hover::before {
+            animation: shimmer 1.5s infinite;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(162, 0, 255, 0.2);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid #640092;
+            padding: 3px;
+            background: linear-gradient(45deg, #640092, #640092);
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .team-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .team-rank {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: linear-gradient(45deg, #640092, #640092);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-discord {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-discord i {
+            color: #640092;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            border: 1px solid rgba(140, 0, 255, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #640092;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .modal-text {
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .modal-tasks {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(174, 0, 255, 0.2);
+        }
+
+        .modal-tasks h3 {
+            color: #640092;
+            margin-bottom: 1rem;
+        }
+
+        .modal-tasks ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-tasks li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #888;
+        }
+
+        .modal-tasks li::before {
+            content: '•';
+            color: #640092;
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid rgba(119, 0, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(132, 0, 255, 0.3),
+                transparent
+            );
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .footer-content::after {
+            content: '';
+            position: absolute;
+            bottom: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(153, 0, 255, 0.3),
+                transparent
+            );
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            background: rgba(162, 0, 255, 0.05);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(174, 0, 255, 0.1);
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            font-size: 1.1rem;
+            border-radius: 20px;
+        }
+
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #640092, #640092);
+            border-radius: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(162, 0, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 0.2;
+        }
+
+        .footer-copyright {
+            color: #888;
+            font-size: 1rem;
+            text-align: right;
+            padding: 1rem 2rem;
+            background: rgba(153, 0, 255, 0.05);
+            border-radius: 50px;
+            border: 1px solid rgba(153, 0, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-gamepad"></i>
+            <span>ɴᴇᴏɴ ᴠɪᴏʟᴇᴛ ʀᴏʟᴇᴘʟᴀʏ</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="rules.html">Rules</a>
+            <a href="team.html" class="active">Team</a>
+            <a href="discord.html">Discord</a>
+        </div>
+    </nav>
+
+    <main class="team-content">
+        <h1>Team</h1>
+        <div class="team-grid">
+            <div class="team-card" data-member="max">
+                <div class="team-avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1444489486393282750/1497783704884609225/avatar1.png?ex=69eec746&is=69ed75c6&hm=59b94ba680dbcb5027040ca836ed568b58429cebe3edff590fed4e33f78348ea&" alt="scoopy">
+                </div>
+                <h2 class="team-name">ꜱᴄᴏᴏᴘʏ</h2>
+                <span class="team-rank">Owner</span>
+                <div class="team-discord">
+                    <i class="fab fa-discord"></i> 00_scoopy
+
+                </div>
+            </div>
+
+            <div class="team-card" data-member="anna">
+                <div class="team-avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1444489486393282750/1497784121341247649/Vipere_3.png?ex=69eec7aa&is=69ed762a&hm=7450e847d80ba1c89fb0b234e3aa58a159e23dcfb50f67ee44713850e9995a00&" alt="paton">
+                </div>
+                <h2 class="team-name">paton</h2>
+                <span class="team-rank">Owner dev</span>
+                <div class="team-discord">
+                    <i class="fab fa-discord"></i> paton.01
+                </div>
+            </div>
+
+            <div class="team-card" data-member="tom">
+                <div class="team-avatar">
+                   <img src="https://cdn.discordapp.com/attachments/1444489486393282750/1497783704540418238/dc7184ec88f6abced4ccee46b4a13bce.png?ex=69eec746&is=69ed75c6&hm=4e7a6a0becb6ef35cf29203cacbee773332340c02a6416d31d17a17f404ade71&" alt="FLAY">
+                </div>
+                <h2 class="team-name">FLAY</h2>
+                <span class="team-rank">Co Owner</span>
+                <div class="team-discord">
+                    <i class="fab fa-discord"></i> hamza_brazili
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="teamModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"></h2>
+            <p class="modal-text"></p>
+            <div class="modal-tasks">
+                <h3>Responsibilities</h3>
+                <ul class="tasks-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="imprint.html" target="_blank">Imprint</a>
+                <a href="privacy.html" target="_blank">Privacy</a>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2026 ɴᴇᴏɴ ᴠɪᴏʟᴇᴛ ʀᴏʟᴇᴘʟᴀʏ. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('teamModal');
+            const modalTitle = modal.querySelector('.modal-title');
+            const modalText = modal.querySelector('.modal-text');
+            const tasksList = modal.querySelector('.tasks-list');
+            const closeModal = modal.querySelector('.close-modal');
+            const teamCards = document.querySelectorAll('.team-card');
+
+            const teamInfo = {
+                max: {
+                    title: 'Scoopy - Owner',
+                    text: 'Scoopy is the main owner of the server, responsible for its overall direction and vision.',
+                    tasks: [
+                        'Strategic planning and server development',
+                        'Team management and personnel decisions',
+                        'Financial responsibility',
+                        'Communication with partners and sponsors'
+                    ]
+                },
+                anna: {
+                    title: 'Paton - Owner Dev',
+                    text: 'Anna is Head Admin and ensures smooth operation of all administrative processes.',
+                    tasks: [
+                        'Development and scripting',
+                        'Server optimization and performance',
+                        'Fixing bugs and technical issues',
+                        'Implementing new features'
+                    ]
+                },
+                tom: {
+                    title: 'Flay - Co Owner',
+                    text: 'Flay supports the owners and helps manage the server and community.',
+                    tasks: [
+                        'Helping with server management',
+                        'Player support and moderation',
+                        'Event coordination',
+                        'Assisting development and updates'
+                    ]
+                },
+            };
+
+            teamCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const member = this.dataset.member;
+                    const info = teamInfo[member];
+                    modalTitle.textContent = info.title;
+                    modalText.textContent = info.text;
+                    
+                    tasksList.innerHTML = '';
+                    info.tasks.forEach(task => {
+                        const li = document.createElement('li');
+                        li.textContent = task;
+                        tasksList.appendChild(li);
+                    });
+                    
+                    modal.style.display = 'flex';
+                });
+            });
+
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html> 
